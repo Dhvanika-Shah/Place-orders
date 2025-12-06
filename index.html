@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Learning Classes - CA Final Online Tuition</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- N8N Chat Stylesheet -->
+    <link href="https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css" rel="stylesheet" />
+    <style>
+        :root {
+            --primary-blue: #0056b3;
+            --secondary-blue: #e6f2ff;
+            --accent-blue: #007bff;
+            --dark-text: #333;
+            --light-text: #f4f4f4;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            background-color: var(--white);
+            color: var(--dark-text);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            overflow: hidden;
+            padding: 0 2rem;
+        }
+
+        /* --- Header & Navigation --- */
+        .main-header {
+            background-color: var(--white);
+            padding: 1rem 0;
+            border-bottom: 2px solid var(--secondary-blue);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .main-header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            font-size: 2.5rem;
+            margin-right: 10px;
+        }
+
+        .main-nav ul {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            display: flex;
+        }
+
+        .main-nav ul li a {
+            color: var(--dark-text);
+            text-decoration: none;
+            padding: 0.75rem 1rem;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .main-nav ul li a:hover {
+            color: var(--accent-blue);
+        }
+
+        /* --- Hero Section --- */
+        #home {
+            background: linear-gradient(rgba(0, 86, 179, 0.7), rgba(0, 86, 179, 0.7)), url('https://images.unsplash.com/photo-1521791136064-7986c2920216?q=80&w=2069&auto=format&fit=crop') no-repeat center center/cover;
+            height: 90vh;
+            color: var(--white);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        #home h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+
+        #home p {
+            font-size: 1.5rem;
+            max-width: 600px;
+            margin-bottom: 2rem;
+        }
+
+        .cta-button {
+            background-color: var(--accent-blue);
+            color: var(--white);
+            padding: 1rem 2rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.2rem;
+            transition: background-color 0.3s ease;
+        }
+
+        .cta-button:hover {
+            background-color: #0056b3;
+        }
+
+        /* --- Sections --- */
+        .section {
+            padding: 4rem 0;
+        }
+
+        .section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--primary-blue);
+        }
+
+        /* --- Features Section --- */
+        #features {
+            background-color: var(--secondary-blue);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .feature-item {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .feature-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        .feature-item .icon {
+            font-size: 3rem;
+            color: var(--accent-blue);
+            margin-bottom: 1rem;
+        }
+
+        /* --- Pricing Section --- */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .pricing-card {
+            background: var(--white);
+            border: 2px solid var(--secondary-blue);
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .pricing-card:hover {
+            transform: scale(1.05);
+            border-color: var(--accent-blue);
+        }
+
+        .pricing-card h3 {
+            font-size: 1.8rem;
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+        }
+
+        .pricing-card .price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--dark-text);
+        }
+
+        .pricing-card .price span {
+            font-size: 1rem;
+            color: #888;
+        }
+
+        .pricing-card ul {
+            list-style: none;
+            padding: 0;
+            margin: 2rem 0;
+        }
+
+        .pricing-card ul li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .combo-card {
+            border-color: var(--primary-blue);
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .combo-card .badge {
+            background-color: #ff4757;
+            color: var(--white);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            position: absolute;
+            top: -15px;
+            right: 20px;
+        }
+
+        /* --- Reviews Section --- */
+        #reviews {
+            background-color: var(--secondary-blue);
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .review-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            border-left: 5px solid var(--accent-blue);
+        }
+
+        .review-card p {
+            font-style: italic;
+            margin-bottom: 1.5rem;
+        }
+
+        .review-card h4 {
+            font-weight: 600;
+            color: var(--primary-blue);
+            text-align: right;
+        }
+        
+        /* --- Footer --- */
+        .main-footer {
+            background-color: var(--primary-blue);
+            color: var(--light-text);
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        /* --- Responsive Design --- */
+        @media(max-width: 768px) {
+            .main-header .container {
+                flex-direction: column;
+            }
+            .main-nav ul {
+                padding-top: 1rem;
+            }
+            #home h1 {
+                font-size: 2.5rem;
+            }
+            #home p {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <header class="main-header">
+        <div class="container">
+            <a href="#home" class="logo">
+                <span class="logo-icon">🎓</span>
+                Happy Learning Classes
+            </a>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#subjects">Courses</a></li>
+                    <li><a href="#reviews">Reviews</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home">
+            <h1>Conquer the CA Finals with Confidence</h1>
+            <p>Specialized online coaching for CA Final students in FR, AFM, and Auditing. Your success is our mission.</p>
+            <a href="#subjects" class="cta-button">Explore Our Courses</a>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="section">
+            <div class="container">
+                <h2>Everything You Need to Succeed</h2>
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <div class="icon">📹</div>
+                        <h3>Live Interactive Classes</h3>
+                        <p>Engage with expert faculty in real-time and get your doubts resolved instantly.</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="icon">🎥</div>
+                        <h3>HD Video Recordings</h3>
+                        <p>Access all past lectures anytime, anywhere. Revise and learn at your own pace.</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="icon">📝</div>
+                        <h3>Regular Tests & Analysis</h3>
+                        <p>Evaluate your preparation with topic-wise and full-length mock tests.</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="icon">✅</div>
+                        <h3>Attendance Tracking</h3>
+                        <p>Monitor your learning progress with our automated attendance system.</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="icon">👤</div>
+                        <h3>Personal Dashboard</h3>
+                        <p>Manage your profile, track performance, and access all your data in one place.</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="icon">📚</div>
+                        <h3>Comprehensive Study Material</h3>
+                        <p>Get meticulously curated notes, case studies, and ICAI materials.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Subjects & Pricing Section -->
+        <section id="subjects" class="section">
+            <div class="container">
+                <h2>CA Final Subjects & Pricing</h2>
+                <div class="pricing-grid">
+                    <div class="pricing-card">
+                        <h3>Financial Reporting (FR)</h3>
+                        <p class="price">₹8,999 <span>+ GST</span></p>
+                        <ul>
+                            <li>Live & Recorded Classes</li>
+                            <li>Comprehensive Study Material</li>
+                            <li>Chapter-wise Tests</li>
+                            <li>Doubt Clearing Sessions</li>
+                        </ul>
+                    </div>
+                    <div class="pricing-card">
+                        <h3>Advanced Financial Management (AFM)</h3>
+                        <p class="price">₹8,999 <span>+ GST</span></p>
+                        <ul>
+                            <li>Live & Recorded Classes</li>
+                            <li>Comprehensive Study Material</li>
+                            <li>Chapter-wise Tests</li>
+                            <li>Doubt Clearing Sessions</li>
+                        </ul>
+                    </div>
+                    <div class="pricing-card">
+                        <h3>Auditing and Assurance (A&A)</h3>
+                        <p class="price">₹8,999 <span>+ GST</span></p>
+                        <ul>
+                            <li>Live & Recorded Classes</li>
+                            <li>Comprehensive Study Material</li>
+                            <li>Chapter-wise Tests</li>
+                            <li>Doubt Clearing Sessions</li>
+                        </ul>
+                    </div>
+                    <div class="pricing-card combo-card" style="position: relative;">
+                        <span class="badge">BEST VALUE</span>
+                        <h3>Combo Offer</h3>
+                        <p class="price">₹23,999 <span>+ GST</span></p>
+                        <ul>
+                            <li>All 3 Subjects: FR, AFM, A&A</li>
+                            <li>Everything in Individual Plans</li>
+                            <li>Full Syllabus Mock Tests</li>
+                            <li>Personalized Mentorship</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reviews Section -->
+        <section id="reviews" class="section">
+            <div class="container">
+                <h2>What Our Students Say</h2>
+                <div class="reviews-grid">
+                    <div class="review-card">
+                        <p>"Happy Learning Classes provided the perfect guidance for my CA Final prep. The live classes were incredibly interactive, and the study material was concise and exam-oriented. I couldn't have done it without them!"</p>
+                        <h4>- Rohan Verma, AIR 45</h4>
+                    </div>
+                    <div class="review-card">
+                        <p>"The faculty at Happy Learning is top-notch. They explain complex concepts in Financial Reporting with such ease. The recorded videos were a lifesaver for revision. Highly recommend for all CA Final students!"</p>
+                        <h4>- Priya Sharma</h4>
+                    </div>
+                    <div class="review-card">
+                        <p>"I was struggling with Advanced Financial Management, but the mock tests and detailed analysis here helped me identify my weak areas. The personalized attention truly makes a difference. Thank you, Happy Learning!"</p>
+                        <h4>- Anjali Nair</h4>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <p>&copy; 2024 Happy Learning Classes. All Rights Reserved.</p>
+            <p>For inquiries, contact us at: info@happylearningclasses.in</p>
+        </div>
+    </footer>
+
+    <!-- N8N Chat Script -->
+    <script type="module">
+        import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js';
+
+        createChat({
+            // The webhook URL has been updated with the one you provided
+            webhookUrl: 'http://localhost:5678/webhook/7b09b4ab-6838-4e37-9c91-87b6afc66d83/chat'
+        });
+    </script>
+
+</body>
+</html>
